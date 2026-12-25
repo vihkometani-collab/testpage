@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>インターン参加者限定 就活応援ポータル | ベオスITホールディングス</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --danger: #dc2626;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: var(--surface-soft);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      background: #2563eb;
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: transparent;
+      color: #e2e8f0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .tab-btn:hover { background: rgba(255, 255, 255, 0.12); }
+    .tab-btn[aria-selected="true"] {
+      background: #fff;
+      color: var(--bg);
+      border-color: #fff;
+      font-weight: 700;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 24px auto 64px;
+      padding: 0 16px;
+    }
+
+    .page { display: none; animation: fadeIn 0.2s ease; }
+    .page.is-active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 { margin: 0 0 8px; font-size: 1.65rem; }
+    .hero p { margin: 0; color: #dbeafe; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .card-link {
+      text-align: left;
+      width: 100%;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      border-color: #93c5fd;
+    }
+
+    .card h2, .card h3 { margin: 0 0 8px; font-size: 1.1rem; }
+    .muted { color: var(--muted); font-size: 0.92rem; }
+
+    .check-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .check-item:last-child { border-bottom: none; }
+
+    .result-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+
+    .warn { color: var(--danger); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span>インターン限定ポータル</span>
+        <span class="badge">米谷より</span>
+      </div>
+      <nav role="tablist" aria-label="ページ切り替え">
+        <button class="tab-btn" role="tab" data-page="home" aria-selected="true">メイン</button>
+        <button class="tab-btn" role="tab" data-page="interview" aria-selected="false">面接のコツ</button>
+        <button class="tab-btn" role="tab" data-page="black-check" aria-selected="false">ブラック見分け方</button>
+        <button class="tab-btn" role="tab" data-page="career" aria-selected="false">就活全体</button>
+        <button class="tab-btn" role="tab" data-page="booking" aria-selected="false">面談予約</button>
+        <button class="tab-btn" role="tab" data-page="company" aria-selected="false">当社について</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ① メインページ -->
+    <section id="page-home" class="page is-active">
+      <div class="hero">
+        <h1>今年もインターンお疲れさまでした！</h1>
+        <p>参加してくれた皆さんだけの非公式（？）就活応援ページです。自社への志望度ゼロでも気軽にどうぞ。</p>
+      </div>
+      <div class="grid">
+        <button class="card card-link" data-jump="interview">
+          <h3>面接のコツ・対策</h3>
+          <p class="muted">評価の裏側、言い換え例、逆質問の作り方。</p>
+        </button>
+        <button class="card card-link" data-jump="black-check">
+          <h3>ブラック企業の見分け方</h3>
+          <p class="muted">求人票・面接の赤信号チェック診断つき。</p>
+        </button>
+        <button class="card card-link" data-jump="career">
+          <h3>就活全体を通しての対策</h3>
+          <p class="muted">スケジュール管理、企業比較、軸の作り方。</p>
+        </button>
+        <button class="card card-link" data-jump="booking">
+          <h3>面談予約ページ</h3>
+          <p class="muted">他社相談・ES壁打ち・早期選考の窓口。</p>
+        </button>
+        <button class="card card-link" data-jump="company">
+          <h3>当社について</h3>
+          <p class="muted">ベオスITホールディングスのリアルと連絡先。</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- ② 面接のコツ・面接対策 -->
+    <section id="page-interview" class="page">
+      <div class="card">
+        <h2>面接のコツ・面接対策</h2>
+        <p class="muted">技術力や完璧な台本よりも、「質問へのズレなさ」と「事実と感想の切り分け」が見られます。</p>
+        <ul>
+          <li><strong>結論ファースト：</strong>30〜45秒で収まる長さに意識する。</li>
+          <li><strong>逆質問：</strong>「御社の強みは？」より「入社半年でギャップを感じやすい点は？」が刺さる。</li>
+          <li><strong>NG回避：</strong>わからないことを盛らない。検証したプロセスを話す。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ③ ブラック企業の見分け方 -->
+    <section id="page-black-check" class="page">
+      <div class="card">
+        <h2>ブラック企業の見分け方（簡易チェック）</h2>
+        <p class="muted">当てはまる項目にチェックを入れてみてください。</p>
+        <label class="check-item">
+          <input type="checkbox" class="risk-check" />
+          <span>求人票の「固定残業代」の時間数や金額が明記されていない</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" class="risk-check" />
+          <span>「平均残業時間」を聞いても具体的な数字が出ない</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" class="risk-check" />
+          <span>研修内容が曖昧で、いきなり現場放任のニュアンスが強い</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" class="risk-check" />
+          <span>離職理由や定着率の質問をすると機嫌が悪くなる</span>
+        </label>
+        <div id="risk-result" class="result-box">チェック数：0 / 4 — まずは質問リストを用意して面接に臨みましょう。</div>
+      </div>
+    </section>
+
+    <!-- ④ 就活全体を通しての対策 -->
+    <section id="page-career" class="page">
+      <div class="card">
+        <h2>就活全体を通しての対策</h2>
+        <p class="muted">「どこに入るか」だけでなく「納得して選んだか」が後悔を減らします。</p>
+        <ol>
+          <li>比較表は<strong>給与・働き方・教育体制・事業領域</strong>の4軸で作る。</li>
+          <li>志望動機は企業ごとに書き換えず、<strong>刺さった現場エピソード</strong>だけ差し替える。</li>
+          <li>迷ったら第三者（OB・採用担当・キャリアセンター）に言語化を手伝ってもらう。</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ⑤ 面談予約ページ -->
+    <section id="page-booking" class="page">
+      <div class="card">
+        <h2>面談予約ページ</h2>
+        <p class="muted">「他社と迷っている」「ESを添削してほしい」といった相談枠も用意しています。</p>
+        <p><span class="warn">※</span> 実際の予約URL（JicooやCalendly等）を下のボタンに差し替えてください。</p>
+        <a class="btn" href="#booking" onclick="alert('ここにJicoo等の予約URLを設定してください'); return false;">カジュアル面談を予約する</a>
+      </div>
+    </section>
+
+    <!-- ⑥ 当社について -->
+    <section id="page-company" class="page">
+      <div class="card">
+        <h2>当社について</h2>
+        <p>株式会社ベオスアイティーホールディングスのインターン参加者向け案内です。社風や配属イメージ、よくある質問をここに追記できます。</p>
+        <p class="muted">※ 最新の募集要項・会社概要リンクをここに配置してください。</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const pages = document.querySelectorAll('.page');
+    const tabs = document.querySelectorAll('.tab-btn');
+
+    function showPage(pageId, updateHash = true) {
+      const target = document.getElementById('page-' + pageId);
+      if (!target) return;
+
+      pages.forEach(p => p.classList.toggle('is-active', p === target));
+      tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.page === pageId)));
+
+      if (updateHash) {
+        history.replaceState(null, '', '#' + pageId);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => showPage(tab.dataset.page));
+    });
+
+    document.querySelectorAll('[data-jump]').forEach(btn => {
+      btn.addEventListener('click', () => showPage(btn.dataset.jump));
+    });
+
+    const checks = document.querySelectorAll('.risk-check');
+    const resultBox = document.getElementById('risk-result');
+    function updateRisk() {
+      const count = [...checks].filter(c => c.checked).length;
+      let msg = 'まずは質問リストを用意して面接に臨みましょう。';
+      if (count === 1 || count === 2) msg = '気になる点あり。面接で条件の根拠を必ず確認しましょう。';
+      if (count >= 3) msg = '要注意サイン多め。他社比較や第三者相談を強くおすすめします。';
+      resultBox.textContent = `チェック数：${count} / ${checks.length} — ${msg}`;
+    }
+    checks.forEach(c => c.addEventListener('change', updateRisk));
+
+    const initial = location.hash.replace('#', '');
+    if (initial) showPage(initial, false);
+  </script>
+</body>
+</html>
